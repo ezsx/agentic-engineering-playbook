@@ -13,9 +13,11 @@ Use the [assignment skill](../.agents/skills/assign-work/SKILL.md) to link this 
 
 ## Boundaries
 
-| Component and location | Decision owner | Reads / writes and owners | Allowed calls and dependencies |
+| Layer, paths and logic | Decision owner | Reads / writes and owners | Allowed calls and dependencies |
 | --- | --- | --- | --- |
 | [area] | [role] | [data and authority] | [direction and limits] |
+
+Identify the source of truth, the affected entry points and the project's architecture map (see [profile format](profile.md)). Link the boundary check and include a forbidden operation below. For a design decision record the alternatives, deciding authority and reason.
 
 ## Acceptance
 
@@ -24,4 +26,4 @@ Use the [assignment skill](../.agents/skills/assign-work/SKILL.md) to link this 
 | [normal use] | [effect] | [check] |
 | [failure or counterexample] | [invariant] | [check] |
 
-Affected documentation — [paths and updates]. Record significant decisions with a short reason.
+Affected documentation — [paths and updates].

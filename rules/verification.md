@@ -10,8 +10,10 @@ Record the revision, environment, inputs, command or steps, expectation, observa
 
 ## Review
 
-Use an independent instance with a fresh context and the model constraints in the project profile. Review read-only. Follow the [review skill](../.agents/skills/review-change/SKILL.md). Scale depth to the cost of failure. Give one consolidated review, then check corrections and their effects. Escalate a remaining blocker to the coordinator instead of starting another full round.
+Use an independent instance with a fresh context and the model constraints in the project profile. Review read-only. Follow the [review skill](../.agents/skills/review-change/SKILL.md). For a small fix inspect the affected path and one counterexample. For a state or trust boundary trace each affected reader and writer, check the architecture contract, failure recovery and automatic guard. Ask the coordinator for an architect if ownership or safety remains disputed.
+
+Limit review to two rounds. First consolidate findings. Then check only corrections and their effects on the new SHA. Send remaining blockers to the coordinator for a decision. Do not waive them or start a third round.
 
 ## Recovery
 
-Stop dependent actions. Establish the exact revision and last completed stage from primary evidence. Preserve the failing scenario and show where expectation diverged from observation. Correct the cause within authority. Verify the same scenario again and report the new result, remaining impact and safe next step. Route any rule change through the [coordinator](coordination.md).
+Stop dependent actions. Establish the exact revision and last completed stage from primary evidence. Preserve the failing scenario and show where expectation diverged from observation. Contain impact within authority. Use the approved recovery path if rollback is needed. Correct the cause. Verify the same scenario again and report the new result, remaining impact and safe next step. Route any rule change through the [coordinator](coordination.md).

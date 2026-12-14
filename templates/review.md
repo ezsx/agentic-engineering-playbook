@@ -16,6 +16,7 @@ Use the [review skill](../.agents/skills/review-change/SKILL.md) and the [coordi
 ## Coordinator
 
 - Decision — [accepted SHA and scope / blocked and what would resolve it]
-- Assigned / accepted / elapsed — [times when available]
+- Assigned / first evidence / accepted — [timestamps and elapsed times]
+- Review rounds, returns, repeated runs and quota — [counts, causes and known cost]
 - Next action and owner — [return for correction, integrate or stop]
 - Integration and release if applicable — [separate target, revision and proof for each]

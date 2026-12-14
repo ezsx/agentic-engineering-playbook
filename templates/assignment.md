@@ -8,8 +8,9 @@ Use with [coordination](../rules/coordination.md) and [delivery](../rules/delive
 
 The short form is enough for a small change. Expand only what the assignment needs.
 
-- Contract and owner decisions — [versioned link or inline criteria, exclusions, corrections still in force]
-- Starting points — [entry point, existing mechanism, relevant docs]
+- Contract and lead developer decisions — [versioned link or inline criteria, exclusions, corrections still in force]
+- Starting points — [entry point, existing mechanism, architecture map and docs, extend within authority with notice]
 - Authority — [read limits, write owners, neighboring work, permissions]
 - Verification — [conditions, required checks, failure case, reusable evidence]
+- Constraints — [model and tool limits, quota, when to report first evidence or reconsider]
 - Handoff — [documents, expected artifacts, open risks and where to report]

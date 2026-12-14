@@ -2,52 +2,88 @@
 
 # Agentic Engineering Playbook
 
-Reusable instructions for running engineering work with agents. Start at [AGENTS.md](AGENTS.md). Keep your team's commands and permissions in a [project profile](templates/profile.md).
+One developer can lead several agents. The lead developer sets the goal and limits, and appoints one [coordinator](rules/coordination.md) to delegate work and accept results. Each implementer owns one outcome through corrections.
 
-**Where vibe coding ends.** An agent says “fixed” and the check passes. Could another engineer still prove the change wrong? Here the reviewer gets the target, exact revision and evidence in a fresh context. They try a concrete failure case. An unresolved blocker stops acceptance.
+```mermaid
+---
+config:
+  flowchart:
+    rankSpacing: 20
+    nodeSpacing: 20
+    padding: 8
+---
+flowchart TD
+    L["Lead developer"] --> H["Coordinator"]
+    H -. "Design risk" .-> A["Architect"]
+    A --> S["Short contract or specification"]
+    H --> S
+    S --> T["Separate assignments"]
+    T --> X["Implementer A · outcome A"]
+    T --> Y["Implementer B · outcome B"]
+    X --> E["Checks and evidence · SHA"]
+    Y --> E
+    E --> R["Independent review"]
+    R -->|Clear| C["Coordinator accepts exact SHA"]
+    R -->|Finding| F["Same author corrects"]
+    F --> E
+    C --> I["Integration"]
+    I --> D["Release"]
+    I -.-> B["Background checks"]
+    D -.-> B
+    B -. "Failure" .-> H
+    classDef decision fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef work fill:#dcfce7,stroke:#15803d,color:#14532d
+    class L,H,C decision
+    class X,Y,E work
+```
 
-| Step | Who acts | What moves forward |
-| --- | --- | --- |
-| 1 · Define | Owner appoints one [coordinator](rules/coordination.md) | Outcome, authority and decision boundaries |
-| 2 · Assign | Coordinator gives one implementer a [standalone assignment](.agents/skills/assign-work/SKILL.md) | Starting revision, write scope and acceptance criteria |
-| 3 · Deliver | [Implementer](rules/delivery.md) challenges assumptions, builds and checks | Local commit, evidence, limitations and docs |
-| 4 · Challenge | [Independent reviewer](.agents/skills/review-change/SKILL.md) tests the riskiest claim | Counterexample and verdict, fixes return to the same implementer |
-| 5 · Decide | Coordinator records [acceptance](templates/review.md) | Exact SHA or a blocker. Merge and release each need separate evidence |
+Start at [AGENTS.md](AGENTS.md). For a small fix use one [assignment](templates/assignment.md) with a failure case. For a costly boundary decision settle a [specification](templates/spec.md) first. Each result gets its own [review and decision](templates/review.md). Integration and release need separate proof.
 
-A small fix fits in one assignment. Use a [specification](templates/spec.md) when a decision crosses components or a wrong assumption would cost real time.
+## Share rules across projects
 
-## Start from a copy
+Maintain common rules here. Each project chooses when to adopt a reviewed commit. Keep its profile, architecture, permissions, commands, models and tools **outside `.engineering/`**. Use Git with [subtree](https://github.com/git/git/blob/master/contrib/subtree/git-subtree.adoc). Start at the project root on a clean, separate branch with a commit. For an empty directory only, run `git init` and `git commit --allow-empty -m "Initialize project"` first.
 
-Create a project from this repository as a template. Replace the kit's [own profile](PROJECT.md) with the fields from the [profile template](templates/profile.md). Write one working `PROJECT.md` in your team's language. Update or remove the sample translation. Set owners, write limits, check commands and [tool routes](rules/tools.md) before assigning work. The root router and skills are already in place.
-
-A template copy evolves independently. For updates from a shared source, use the method below from the start.
-
-## Connect a new or existing project
-
-Use Git with `subtree`. For an empty directory only, run `git init` and `git commit --allow-empty -m "Initialize project"`. Otherwise start at your project's root on a clean branch with a commit.
-
-1. Stop if `.engineering` already exists. Review the upstream commit you want, including its instructions. Replace `REVIEWED_SHA` with its full hash. This imports one revision.
+1. Stop if `.engineering` exists. Review the selected upstream tree, including instructions, skills and scripts, before loading it. Replace `REVIEWED_SHA` with its full commit hash.
 
 ```sh
 git subtree add --prefix=.engineering --squash https://github.com/ezsx/agentic-engineering-playbook.git REVIEWED_SHA
+git diff --exit-code HEAD:.engineering REVIEWED_SHA --
 ```
 
-2. Fill in `PROJECT.md` at the project root using [the profile template](templates/profile.md). Reuse an existing profile or choose a free filename and adjust the pointer below. Keep all local settings outside `.engineering/`.
-3. Append this instruction to the **root** `AGENTS.md`, creating it if absent. Preserve existing rules and resolve conflicts with the owner. Nested files and skills may need explicit loading.
+2. Use the [profile fields](templates/profile.md) to fill in the project's root `PROJECT.md`. Preserve existing settings. If that path serves another purpose, choose a free name and adjust the pointer below. Record the full upstream SHA there.
+3. Append these lines to the root `AGENTS.md`, creating it if needed. Resolve conflicts with the lead developer.
 
 ```text
-Read the project profile at ./PROJECT.md and the router at ./.engineering/AGENTS.md.
-Use this project's root as the workspace. Follow the router's relative links from .engineering/.
+Read ./PROJECT.md as the only active profile. Then open ./.engineering/AGENTS.md.
+Run commands from the project root. Resolve links from the file containing them.
 ```
 
-4. For clients using `CLAUDE.md`, add `@AGENTS.md` once in the root file. Check that an agent can name its allowed paths and verification command. Commit your local files.
+4. For Russian point to `./.engineering/AGENTS.ru.md`. If a client uses `CLAUDE.md` imports, include `@AGENTS.md` once at the root. Open linked skills explicitly when needed. In a fresh session check that the agent finds the local write limits, check command and review route. Commit the local files. Keep `--squash` in the subtree commands. Integrate the install and update branches by fast-forward or a history-preserving merge. Squashing or rebasing the branch can lose subtree history and break the next update. For a squash-only project choose an independent copy.
 
-## Update a connected project
+## Update or roll back
 
-On a clean branch review the next upstream revision and replace `NEXT_REVIEWED_SHA` with its full hash. Leave the imported directory untouched between updates.
+On a clean branch check the recorded `CURRENT_SHA` against the imported tree. Stop on any difference, local edits, unexpected files or missing history. If a fresh clone lacks the recorded object, first run `git fetch --no-tags https://github.com/ezsx/agentic-engineering-playbook.git CURRENT_SHA`. Review the proposed `NEXT_SHA` before importing it. Use full hashes.
 
 ```sh
-git subtree pull --prefix=.engineering --squash https://github.com/ezsx/agentic-engineering-playbook.git NEXT_REVIEWED_SHA
+git status --short --ignored -- .engineering
+git diff --exit-code HEAD:.engineering CURRENT_SHA --
+git fetch --no-tags https://github.com/ezsx/agentic-engineering-playbook.git NEXT_SHA
+git diff CURRENT_SHA NEXT_SHA --
 ```
 
-Check the changed rules against the root profile before merging. Resolve any conflict explicitly. Local settings stay outside the update.
+Check changed instructions against local authority. After approval run the following commands.
+
+```sh
+git subtree pull --prefix=.engineering --squash https://github.com/ezsx/agentic-engineering-playbook.git NEXT_SHA
+git diff --exit-code HEAD:.engineering NEXT_SHA --
+```
+
+Require an exact match, unchanged local settings and a passing run of the affected task in a fresh session. Record the new SHA and result in the profile before integrating. On conflict or failure leave the branch unmerged. To roll back an integrated update, repeat the same review and pull using the last verified SHA as `NEXT_SHA`. Record and verify the rollback.
+
+## Start an independent copy
+
+Use [GitHub's template workflow](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template). Verify the generated files against the chosen revision. In the new copy replace [the kit profile](PROJECT.md) with your own using the [profile fields](templates/profile.md). Keep `PROJECT.md` as the only active profile. Update `PROJECT.ru.md` or point it to the active file. The router and skills are at the root. Check them as above. This copy has its own history and takes updates manually.
+
+## Improve the playbook
+
+[Investigate a failure or test a new idea](rules/maintenance.md) and check what is safe to share. Maintainers run `python checks/check.py` at the kit root (Python 3.10+, standard library). In a customized template project, check the shared source separately. Using the instructions requires neither Python nor a tool server.

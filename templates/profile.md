@@ -2,18 +2,29 @@
 
 # Project profile
 
-Keep one active copy at the project root. Replace the brackets. Mark unused routes unavailable. See [tool selection](../rules/tools.md).
+Keep one active copy at the project root. Replace the brackets. Mark unused routes unavailable. Adapt relative links when moving the fields. See [tool selection](../rules/tools.md).
 
 ## Scope
 
 - Product and working root — [purpose and relative paths]
-- Owner / coordinator / board — [roles and location]
+- Lead developer / coordinator / board — [roles, delegation limits and location]
+- Playbook — [source, adoption method, previous and current full SHA, result and integration record]
 - Branch, checkout and integration policy — [how work is isolated and merged]
 - Read areas / write owners / protected areas — [components and paths]
 - Contracts, generated files and documentation — [sources and rebuild steps]
-- Implementer and independent reviewer — [model constraints if applicable]
+- Models by role — [capability, independence, quota, approved alternatives and when to reassess]
+
+## Architecture contract
+
+| Layer, paths and logic | State and owner | Readers / writers | Permitted dependencies | Automated boundary check |
+| --- | --- | --- | --- | --- |
+| [where each decision belongs] | [source of truth and authority] | [who reads, who changes and through which interface] | [allowed directions] | [command, legal call passes, forbidden write or import fails] |
+
+Trace each entry point to its reads and writes. Compare the map with actual callers, dependencies and stores, including background jobs. Flag missing owners and undocumented edges. When a boundary changes, update the map, design docs, decision with reason and automated check together. Prove the guard rejects a deliberate violation in an isolated fixture.
 
 ## Tool map
+
+Local-only option — list tracked paths with `git ls-files`, then use `git grep -n -F -- "name"` within permitted paths. Mark other routes unavailable.
 
 | Route | Local command or MCP server and operation | Allowed scope and data | Required? | On failure, fallback allowed or forbidden? |
 | --- | --- | --- | --- | --- |
@@ -25,6 +36,6 @@ Keep one active copy at the project root. Replace the brackets. Mark unused rout
 ## Checks and authority
 
 - Setup and smallest check by change type — [command, conditions, expected result]
-- Required checks and evidence location — [when, commands and output]
+- Required and background checks — [when, commands, evidence location, who handles failures]
 - External actions and sensitive resources — [who may authorize which scope]
 - Merge and release — [authority, targets, proof, stop and recovery conditions]
