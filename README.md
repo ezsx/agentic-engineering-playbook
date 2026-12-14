@@ -24,7 +24,8 @@ flowchart TD
     Y --> E
     E --> R["Independent review"]
     R -->|Clear| C["Coordinator accepts exact SHA"]
-    R -->|Finding| F["Same author corrects"]
+    R -->|Round 2 · blocker| Z["Coordinator blocks acceptance"]
+    R -->|Round 1 · return| F["Same author corrects"]
     F --> E
     C --> I["Integration"]
     I --> D["Release"]
@@ -78,7 +79,7 @@ git subtree pull --prefix=.engineering --squash https://github.com/ezsx/agentic-
 git diff --exit-code HEAD:.engineering NEXT_SHA --
 ```
 
-Require an exact match, unchanged local settings and a passing run of the affected task in a fresh session. Record the new SHA and result in the profile before integrating. On conflict or failure leave the branch unmerged. To roll back an integrated update, repeat the same review and pull using the last verified SHA as `NEXT_SHA`. Record and verify the rollback.
+Require an exact match, unchanged local settings and a passing run of the affected task in a fresh session. Record the new SHA and result in the profile before integrating. On conflict or failure leave the branch unmerged. To roll back an integrated update, use the profile’s **previous verified SHA** as `NEXT_SHA`. Keep the installed version as `CURRENT_SHA`. Repeat the review, pull and checks. Record the restored SHA and result in the profile.
 
 ## Start an independent copy
 
