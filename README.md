@@ -38,7 +38,13 @@ flowchart TD
     class X,Y,E work
 ```
 
-Start at [AGENTS.md](AGENTS.md). For a small fix use one [assignment](templates/assignment.md) with a failure case. For a costly boundary decision settle a [specification](templates/spec.md) first. Each result gets its own [review and decision](templates/review.md). Integration and release need separate proof.
+Start at [AGENTS.md](AGENTS.md). Each result gets its own [review and decision](templates/review.md). Integration and release need separate proof.
+
+## What should the system do?
+
+An approved [specification](templates/spec.md) is the contract for the intended change. Agree on it first when a mistaken boundary would be costly. For a small fix, put the criteria and a failure case directly in the [assignment](templates/assignment.md).
+
+The team's source of truth for how the system should work today is the current architecture documentation. Decision records explain why. [Update the affected docs](rules/delivery.md#architecture-documentation) with each material change so a new developer and their agent can trace and verify the behavior without asking the author.
 
 ## Share rules across projects
 

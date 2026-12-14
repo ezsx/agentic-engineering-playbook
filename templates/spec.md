@@ -17,7 +17,7 @@ Use the [assignment skill](../.agents/skills/assign-work/SKILL.md) to link this 
 | --- | --- | --- | --- |
 | [area] | [role] | [data and authority] | [direction and limits] |
 
-Identify the source of truth, the affected entry points and the project's architecture map (see [profile format](profile.md)). Link the boundary check and include a forbidden operation below. For a design decision record the alternatives, deciding authority and reason.
+Identify the authoritative data source and the affected entry points. Link the architecture map from the project's active profile (see [profile format](profile.md#architecture-contract)) and describe the proposed change. Link the boundary check and include a forbidden operation below. For a design decision record the alternatives, deciding authority and reason.
 
 ## Acceptance
 
@@ -26,4 +26,4 @@ Identify the source of truth, the affected entry points and the project's archit
 | [normal use] | [effect] | [check] |
 | [failure or counterexample] | [invariant] | [check] |
 
-Affected documentation — [paths and updates].
+Affected documentation — [sections to update and where the decision and rationale will remain available].

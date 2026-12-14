@@ -16,6 +16,8 @@ Keep one active copy at the project root. Replace the brackets. Mark unused rout
 
 ## Architecture contract
 
+Architecture map and decision records — [where to start, current design and reasons for decisions]. Link existing sections here to keep one authoritative description.
+
 | Layer, paths and logic | State and owner | Readers / writers | Permitted dependencies | Automated boundary check |
 | --- | --- | --- | --- | --- |
 | [where each decision belongs] | [source of truth and authority] | [who reads, who changes and through which interface] | [allowed directions] | [command, legal call passes, forbidden write or import fails] |

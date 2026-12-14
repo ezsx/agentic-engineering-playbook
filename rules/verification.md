@@ -12,6 +12,8 @@ Record the revision, environment, inputs, command or steps, expectation, observa
 
 Use an independent instance with a fresh context and the model constraints in the project profile. Review read-only. Follow the [review skill](../.agents/skills/review-change/SKILL.md). For a small fix inspect the affected path and one counterexample. For a state or trust boundary trace each affected reader and writer, check the architecture contract, failure recovery and automatic guard. Ask the coordinator for an architect if ownership or safety remains disputed.
 
+For a material change, walk the affected path from the [architecture documentation](delivery.md#architecture-documentation) without the author's explanation. Report stale claims, gaps and conflicts with the contract or evidence.
+
 Limit review to two rounds. First consolidate findings. Then check only corrections and their effects on the new SHA. Send remaining blockers to the coordinator for a decision. Do not waive them or start a third round.
 
 ## Recovery
