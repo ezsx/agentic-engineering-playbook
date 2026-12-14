@@ -14,7 +14,15 @@ This worked example uses the actual output of [demo.py](demo.py). The roles belo
 
 **Acceptance.** Each case starts with ten units of one item. Events A and B each remove three units. One event leaves seven, a retry still leaves seven, two distinct events leave four. A later retry of A must keep the count at four.
 
-## Handoff
+## Assignment from coordinator to implementer
+
+> Verify that retries preserve stock under the [contract](#contract). Start at commit `8457693ff5d74ceec3aa00d99235c90aacb180cb`, which includes both versions. From the root, run `python demo.py --naive` with Python 3.8+. Trace `CASES` through `naive` and `fixed` in [demo.py](demo.py).
+>
+> You own verification and any corrections within the contract's file limits. Stay offline. If event identity is unclear, pause that decision and ask the inventory owner through me.
+>
+> Confirm the corrected counts of 7, 7, 4 and 4 in case order. Send me the revision, commands, results for both handlers, exit codes and remaining risks.
+
+## Handoff to review
 
 The [script](demo.py) contains both handlers. The original subtracts on every delivery. The correction remembers event IDs for the duration of a case. Each case starts fresh.
 

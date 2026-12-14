@@ -43,7 +43,19 @@ Agreed at —
 
 Describe observable behavior. Leave the choice of data structures and file layout to the implementer unless the project already constrains them.
 
-## Handoff
+## Assignment from coordinator to implementer
+
+Give this to someone opening the project for the first time. For a small task, link to the [contract](#task-contract) once and fill in only the missing details.
+
+```text
+Goal and agreed contract —
+Starting revision / entry points / first command —
+Decision owner / implementer / boundaries and stop conditions —
+Acceptance cases and expected results —
+What to return and to whom —
+```
+
+## Handoff to review
 
 ```text
 Contract and exact revision —

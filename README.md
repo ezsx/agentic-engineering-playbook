@@ -44,9 +44,9 @@ This example covers sequential deliveries in one in-memory run. It makes no clai
 
 ## Use it on your next change
 
-Copy [Project rules](templates.md) into your project's `AGENTS.md`. Fill in permissions and the local test command first. Paste the task contract into an issue and write the expected result. Start the agent with this prompt.
+Copy [Project rules](templates.md) into your project's `AGENTS.md`. Fill in permissions and the local test command first. Paste the task contract into an issue and write the expected result. Give the agent the [assignment](templates.md#assignment-from-coordinator-to-implementer) with a link to the issue.
 
-> Read AGENTS.md and the issue. Find a case where the acceptance check could pass despite a bug. Resolve any ambiguity with me, then implement the change and fill in the handoff.
+> Read AGENTS.md and the linked issue. Start at the revision in the assignment. Find a case where the acceptance check could pass despite a bug. Resolve any ambiguity with me, then implement the change and fill in the handoff.
 
 1. **Agree on the outcome.** The coordinator names one implementer who stays responsible through evidence and corrections. Before coding, either can challenge the contract with a concrete failure. Resolve ambiguity with whoever owns the decision. This can take one exchange.
 2. **Follow the cause.** The implementer can cross files within the agreed intent and permissions. Report the discovery and its impact. Pause only the part that crosses ownership, changes a contract or needs more privileges. Only the coordinator assigns additional agents.
