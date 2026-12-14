@@ -2,58 +2,52 @@
 
 # Agentic Engineering Playbook
 
-How do you decide whether to accept an agent's patch? Give someone who missed the conversation enough evidence to prove it wrong.
+Reusable instructions for running engineering work with agents. Start at [AGENTS.md](AGENTS.md). Keep your team's commands and permissions in a [project profile](templates/profile.md).
 
-**[Set a contract](templates.md) → [Try to break it](example.md) → [Accept or stop](templates.md#decision)**
+**Where vibe coding ends.** An agent says “fixed” and the check passes. Could another engineer still prove the change wrong? Here the reviewer gets the target, exact revision and evidence in a fresh context. They try a concrete failure case. An unresolved blocker stops acceptance.
 
-## Two-minute walkthrough
+| Step | Who acts | What moves forward |
+| --- | --- | --- |
+| 1 · Define | Owner appoints one [coordinator](rules/coordination.md) | Outcome, authority and decision boundaries |
+| 2 · Assign | Coordinator gives one implementer a [standalone assignment](.agents/skills/assign-work/SKILL.md) | Starting revision, write scope and acceptance criteria |
+| 3 · Deliver | [Implementer](rules/delivery.md) challenges assumptions, builds and checks | Local commit, evidence, limitations and docs |
+| 4 · Challenge | [Independent reviewer](.agents/skills/review-change/SKILL.md) tests the riskiest claim | Counterexample and verdict, fixes return to the same implementer |
+| 5 · Decide | Coordinator records [acceptance](templates/review.md) | Exact SHA or a blocker. Merge and release each need separate evidence |
 
-A warehouse receives the same webhook twice. Each delivery reports three units shipped. Starting with ten, how many should remain?
+A small fix fits in one assignment. Use a [specification](templates/spec.md) when a decision crosses components or a wrong assumption would cost real time.
 
-Run [demo.py](demo.py) from the repository root with Python 3.8+. On Windows you can replace `python` with `py -3`. Everything runs offline with the standard library.
+## Start from a copy
+
+Create a project from this repository as a template. Replace the kit's [own profile](PROJECT.md) with the fields from the [profile template](templates/profile.md). Write one working `PROJECT.md` in your team's language. Update or remove the sample translation. Set owners, write limits, check commands and [tool routes](rules/tools.md) before assigning work. The root router and skills are already in place.
+
+A template copy evolves independently. For updates from a shared source, use the method below from the start.
+
+## Connect a new or existing project
+
+Use Git with `subtree`. For an empty directory only, run `git init` and `git commit --allow-empty -m "Initialize project"`. Otherwise start at your project's root on a clean branch with a commit.
+
+1. Stop if `.engineering` already exists. Review the upstream commit you want, including its instructions. Replace `REVIEWED_SHA` with its full hash. This imports one revision.
 
 ```sh
-python demo.py --naive
+git subtree add --prefix=.engineering --squash https://github.com/ezsx/agentic-engineering-playbook.git REVIEWED_SHA
 ```
+
+2. Fill in `PROJECT.md` at the project root using [the profile template](templates/profile.md). Reuse an existing profile or choose a free filename and adjust the pointer below. Keep all local settings outside `.engineering/`.
+3. Append this instruction to the **root** `AGENTS.md`, creating it if absent. Preserve existing rules and resolve conflicts with the owner. Nested files and skills may need explicit loading.
 
 ```text
-naive | starting stock 10 | each event removes 3
-PASS  single      A      expected 7  actual 7
-FAIL  retry       A A    expected 7  actual 4
-PASS  distinct    A B    expected 4  actual 4
-FAIL  late retry  A B A  expected 4  actual 1
+Read the project profile at ./PROJECT.md and the router at ./.engineering/AGENTS.md.
+Use this project's root as the workspace. Follow the router's relative links from .engineering/.
 ```
 
-Exit code **1** is intentional. A single delivery passes. A retry ships nothing new, yet three more units disappear.
+4. For clients using `CLAUDE.md`, add `@AGENTS.md` once in the root file. Check that an agent can name its allowed paths and verification command. Commit your local files.
+
+## Update a connected project
+
+On a clean branch review the next upstream revision and replace `NEXT_REVIEWED_SHA` with its full hash. Leave the imported directory untouched between updates.
 
 ```sh
-python demo.py
+git subtree pull --prefix=.engineering --squash https://github.com/ezsx/agentic-engineering-playbook.git NEXT_REVIEWED_SHA
 ```
 
-The corrected handler leaves **7, 7, 4, 4** and exits **0**. Any mismatch returns **1**. Try removing the check for a repeated ID in `fixed`. Which rows turn red?
-
-| What a patch might do | Evidence that rules it out |
-| --- | --- |
-| Count every delivery | `A A` must leave 7 |
-| Ignore equal quantities | `A B` must leave 4 |
-| Remember only the last ID | `A B A` must leave 4 |
-
-The line between vibe coding and agentic engineering is the acceptance decision. The first green row can make a patch feel right. With the expected results written down, another engineer can challenge it, reproduce a failure and say exactly which promise broke.
-
-This example covers sequential deliveries in one in-memory run. It makes no claim about concurrent workers or persistence across restarts. [Read the completed handoff and review](example.md).
-
-## Use it on your next change
-
-Copy [Project rules](templates.md) into your project's `AGENTS.md`. Fill in permissions and the local test command first. Paste the task contract into an issue and write the expected result. Give the agent the [assignment](templates.md#assignment-from-coordinator-to-implementer) with a link to the issue.
-
-> Read AGENTS.md and the linked issue. Start at the revision in the assignment. Find a case where the acceptance check could pass despite a bug. Resolve any ambiguity with me, then implement the change and fill in the handoff.
-
-1. **Agree on the outcome.** The coordinator names one implementer who stays responsible through evidence and corrections. Before coding, either can challenge the contract with a concrete failure. Resolve ambiguity with whoever owns the decision. This can take one exchange.
-2. **Follow the cause.** The implementer can cross files within the agreed intent and permissions. Report the discovery and its impact. Pause only the part that crosses ownership, changes a contract or needs more privileges. Only the coordinator assigns additional agents.
-3. **Spend checks where they matter.** Start with the cheapest check that separates a correct result from a plausible mistake. Reuse a pass while the relevant code, inputs and environment still match. A change of reviewer alone adds no reason to rerun it.
-4. **Review independently.** Give a fresh reviewer the contract, revision and evidence without the implementation conversation. Pick a reviewer independently of the tool or provider. Ask for a counterexample to the biggest risk. Scale the depth of review with the cost of failure.
-5. **Decide and learn.** Record what was accepted and who may release it. Measure elapsed time from contract agreement to acceptance, including waits and rework. When a check misses a failure, stop the affected work and fix the cause. Prefer one sharper test over another copy of a rule.
-
-Send updates when evidence changes the plan, a boundary blocks work or a decision is ready. Include the finding, its consequence and the next action.
-
-[Copy the templates](templates.md) into a task or project. Keep local commands, ownership and release restrictions with the project. The coordinator can clarify wording and improve tooling within current rules. Changes to authority, mandatory steps, safety or release policy need the project owner's approval.
+Check the changed rules against the root profile before merging. Resolve any conflict explicitly. Local settings stay outside the update.

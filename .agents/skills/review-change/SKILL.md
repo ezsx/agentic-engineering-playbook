@@ -1,0 +1,13 @@
+---
+name: review-change
+description: Use for an independent read-only review of a proposed revision or a focused check of its corrections.
+---
+
+**English** · [Русский](SKILL.ru.md)
+
+# Review a specific change
+
+1. Check the [router](../../../AGENTS.md) and [verification rules](../../../rules/verification.md). If you implemented the change or have its working conversation, request a fresh reviewer through the coordinator.
+2. Read the goal, contract, base and candidate SHA. Before reading the author's reasoning, choose a concrete scenario likely to expose the most costly failure. State what should happen.
+3. Inspect the diff, changed execution path, documentation and results. Match each material claim to evidence. Reuse valid checks and investigate only gaps. For a finding give the location, trigger, observed consequence and impact.
+4. Return the reviewer section of the [decision record](../../../templates/review.md). After corrections compare the new SHA with the reviewed one and recheck the affected scenario. Leave acceptance to the coordinator.
