@@ -23,12 +23,14 @@ flowchart TD
     X --> E["Checks and evidence · SHA"]
     Y --> E
     E --> R["Independent review"]
-    R -->|Clear| C["Coordinator accepts exact SHA"]
+    R -->|Technically ready| C["Coordinator assesses outcome at exact SHA"]
     R -->|Round 2 · blocker| Z["Coordinator blocks acceptance"]
     R -->|Round 1 · return| F["Same author corrects"]
     F --> E
-    C --> I["Integration"]
-    I --> D["Release"]
+    C -->|Goal missed or unproven| O["Original task stays open"]
+    C -->|Accepted scope| I["Integration"]
+    I -->|Evidence supports release scope| D["Release"]
+    I -->|Goal missed or unproven| O
     I -.-> B["Background checks"]
     D -.-> B
     B -. "Failure" .-> H

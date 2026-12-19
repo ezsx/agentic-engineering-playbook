@@ -16,11 +16,15 @@ Settle shared contracts before parallel writes. Ask an architect for a focused d
 
 Update the board on assignment, first evidence, a new risk or blocker, handoff and decision. If evidence stalls or quota runs low, reconsider the approach before spending more. Reserve capacity for independent review and corrections.
 
-Record lead developer corrections in the active assignment before the next affected action. Carry forward all unaffected requirements. Inform only those whose work changes.
+Keep the requested outcome separate from the contract and proposed solution. If their scope conflicts with the goal, ask the lead developer to resolve it. Record corrections in the active assignment before the next affected action. Carry forward all unaffected requirements. Inform only those whose work changes.
 
 ## Decide
 
-Send the contract, exact diff and evidence to an independent reviewer via the [review skill](../.agents/skills/review-change/SKILL.md). Record the [decision](../templates/review.md) against the reviewed SHA. Return gaps to the same implementer. Never accept an unresolved blocker.
+Send the current assignment, contract, exact diff and evidence to an independent reviewer via the [review skill](../.agents/skills/review-change/SKILL.md). Record the [decision](../templates/review.md) against the reviewed SHA. Return gaps to the same implementer. Never accept an unresolved blocker.
+
+Before acceptance and again before release, assess technical readiness and the requested outcome separately for the exact candidate SHA. Compare the baseline, target and observed result using comparable project inputs and conditions. Give numbers for quantitative goals. Label estimates separately from observations. Cite and [reuse valid evidence](verification.md#choose-evidence). A simple observation can suffice for a small change. This comparison need not run in production.
+
+If the goal is missed or unproven, keep the original task open on the board with the gap, owner and evidence still needed. Accept or release a verified part only if the lead developer explicitly agrees to that scope and the remaining gap, and the action is otherwise authorized.
 
 - **Committed** means a local revision exists. Verify its contents.
 - **Accepted** means the coordinator has approved that exact SHA. A later change needs a decision on its delta.

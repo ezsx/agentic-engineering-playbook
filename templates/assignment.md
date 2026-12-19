@@ -4,11 +4,11 @@
 
 Use with [coordination](../rules/coordination.md) and [delivery](../rules/delivery.md). Replace all references with paths the implementer can open from the target checkout.
 
-> [Implementer], deliver [outcome] in [checkout, branch, base SHA]. Read [root router and profile]. May change [scope]. Stop at [boundary]. Prove [expected effect] with [check]. Return [revision and evidence] to [coordinator].
+> [Implementer], the requested outcome is [original goal with corrections]. The baseline is [observation or what remains unknown]. Success means [observable criterion]. Verify it with [check]. Work in [checkout, branch, base SHA]. Read [root router and profile]. May change [scope]. Stop at [boundary]. Return [revision and evidence] to [coordinator].
 
 The short form is enough for a small change. Expand only what the assignment needs.
 
-- Contract and lead developer decisions — [versioned link or inline criteria, exclusions, corrections still in force]
+- Contract and lead developer decisions — [versioned link or inline criteria and exclusions]
 - Starting points — [entry point, existing mechanism, architecture map and docs, extend within authority with notice]
 - Authority — [read limits, write owners, neighboring work, permissions]
 - Verification — [conditions, required checks, failure case, reusable evidence]
