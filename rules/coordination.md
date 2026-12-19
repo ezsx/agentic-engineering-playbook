@@ -16,7 +16,9 @@ Settle shared contracts before parallel writes. Ask an architect for a focused d
 
 Update the board on assignment, first evidence, a new risk or blocker, handoff and decision. If evidence stalls or quota runs low, reconsider the approach before spending more. Reserve capacity for independent review and corrections.
 
-Keep the requested outcome separate from the contract and proposed solution. If their scope conflicts with the goal, ask the lead developer to resolve it. Record corrections in the active assignment before the next affected action. Carry forward all unaffected requirements. Inform only those whose work changes.
+Before adopting a contract or solution, check whether it achieves the requested outcome under actual project conditions. If it limits the outcome or depends on unavailable resources, immediately show the lead developer a concrete example of what will fail and why. Propose a way to remove the limitation. Accept the limitation only if the lead developer explicitly approves that specific trade-off. General approval to implement does not cover it.
+
+Record corrections in the active assignment before the next affected action. Carry forward all unaffected requirements. Inform only those whose work changes.
 
 ## Decide
 
